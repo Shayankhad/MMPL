@@ -1,0 +1,44 @@
+project/
+│
+├─ data/
+│  ├─ raw/
+│  ├─ processed/
+│  └─ external/
+│
+├─ notebooks/
+│  └─ exploration.ipynb
+│
+├─ src/
+│  ├─ __init__.py
+│  │
+│  ├─ data/
+│  │  ├─ load_data.py
+│  │  └─ make_dataset.py
+│  │
+│  ├─ features/
+│  │  ├─ build_features.py
+│  │  └─ preprocessing.py
+│  │
+│  ├─ models/
+│  │  ├─ train.py
+│  │  ├─ predict.py
+│  │  └─ evaluate.py
+│  │
+│  ├─ pipelines/
+│  │  └─ sklearn_pipeline.py
+│  │
+│  └─ utils/
+│     └─ helpers.py
+│
+├─ models/
+│  └─ trained_model.pkl
+│
+├─ configs/
+│  └─ config.yaml
+│
+├─ tests/
+│
+├─ requirements.txt
+└─ main.py
+
+

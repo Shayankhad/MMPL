@@ -1,0 +1,35 @@
+3/
+├─ configs
+│  └─ config.yaml
+├─ data
+│  ├─ external
+│  ├─ processed
+│  └─ raw
+│     ├─ part4_dataset.csv
+│     └─ part4_test.csv
+├─ models
+├─ notebooks
+│  └─ Proj.ipynb
+├─ scripts
+│  ├─ structure.py
+│  └─ structure.txt
+├─ src
+│  ├─ data
+│  │  ├─ load_data.py
+│  │  └─ make_dataset.py
+│  ├─ features
+│  │  ├─ build_features.py
+│  │  └─ preprocessing.py
+│  ├─ models
+│  │  ├─ evaluate.py
+│  │  ├─ predict.py
+│  │  └─ train.py
+│  ├─ piplines
+│  │  └─ sklearn_pipeline.py
+│  ├─ utils
+│  │  └─ helpers.py
+│  └─ __init__.py
+├─ tests
+├─ main.py
+├─ test.py
+└─ what_structure_should_be.txt

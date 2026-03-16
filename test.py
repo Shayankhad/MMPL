@@ -32,7 +32,6 @@ RANGES_TYPES:dict = {
     'crisis_type_denial_mode': (0, 1, 'int8'),
     'crisis_type_no_issue': (0, 1, 'int8'),
     'crisis_type_panic_mode': (0, 1, 'int8'),
-    'final_exam_score': (0, 20, 'float32')
 }
 ORDINAL_ENCODING_CATEGORIES = {
     'ai_background':['none', 'basic', 'strong']
@@ -63,9 +62,9 @@ class MyDP(BaseEstimator, TransformerMixin):
         X = X.copy()
         X = self._transform_ordinal(X)
         X = self._transform_one_hot(X)
-        X, _ = self._range_calibration(X)
-        X, _ = self._transform_handle_nan(X)
-        X, _ = self._reduce_memory(X)
+        X = self._range_calibration(X)
+        X = self._transform_handle_nan(X)
+        X = self._reduce_memory(X)
         return X
 
 
@@ -117,16 +116,14 @@ class MyDP(BaseEstimator, TransformerMixin):
         return series 
     
     
-    def _range_calibration(self, X:DataFrame, y:DataFrame|None=None) -> tuple[DataFrame, DataFrame|None]:
+    def _range_calibration(self, X:DataFrame) -> DataFrame:
         for col, (low, high ,_) in RANGES_TYPES.items():
             
             if col in X.columns:
                 X[col] = self._polish_range(X[col], low, high)
                 
-            elif ((y is not None) and (col in y.columns)):
-                y[col] = self._polish_range(y[col], low, high)
         
-        return X, y
+        return X
 
 
     def _fit_handle_nan(self, X:DataFrame) -> None: 
@@ -134,35 +131,21 @@ class MyDP(BaseEstimator, TransformerMixin):
         self.imputer.fit(X)
 
         
-    def _transform_handle_nan(self, X:DataFrame , y:DataFrame|None=None) -> tuple[DataFrame , DataFrame|None]:
+    def _transform_handle_nan(self, X:DataFrame) -> DataFrame:
         X = DataFrame(
             self.imputer.transform(X),  # type: ignore
             columns=X.columns,
             index=X.index
-        )  
-        if y is not None:
-            y = y.dropna(axis=0)
+        )
             
-        return X , y
+        return X
     
 
-    def _reduce_memory(self, X:DataFrame, y:DataFrame|None=None) -> tuple[DataFrame , DataFrame|None]:
+    def _reduce_memory(self, X:DataFrame) -> DataFrame:
         
         for col, (_, _,dtype) in RANGES_TYPES.items():
             if col in X.columns:
                 X[col] = X[col].astype(dtype)
                 
-            elif (y is not None) and (col in y.columns):
-                y = y.copy()
-                y[col] = y[col].astype(dtype)
-                
-        return X, y
-
-
-    def _align_on_index(self, df1:DataFrame, df2:DataFrame|None=None) -> tuple[DataFrame, DataFrame|None]:
-        df1 = df1.copy()
-        if df2 is not None:
-            df2 = df2.copy()
-            return df1.align(df2, join="inner", axis=0)
-        return df1 ,None
+        return X
 
