@@ -9,6 +9,7 @@
 │     └─ part4_test.csv
 ├─ models
 ├─ notebooks
+│  ├─ Proj copy.ipynb
 │  └─ Proj.ipynb
 ├─ scripts
 │  ├─ structure.py
@@ -27,6 +28,8 @@
 │  ├─ piplines
 │  │  └─ sklearn_pipeline.py
 │  ├─ utils
+│  │  ├─ __init__.py
 │  │  └─ helpers.py
 │  └─ __init__.py
+├─ tests
 └─ main.py

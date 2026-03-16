@@ -1,0 +1,19 @@
+paths:
+  raw_dataset: data/raw/part4_dataset.csv
+  raw_test: data/raw/part4_dataset.csv
+  processed_dir: data/processed
+
+parquet_names:
+  df: "df.parquet"
+  x_train: "x_trian.parquet"
+  y_train: "y_trian.parquet"
+  x_test: "x_test.parquet"
+  y_test: "y_test.parquet"
+
+
+data:
+  strat_column: 'avg_quiz_score'
+  y_column_name: 'final_exam_score'
+  stratified_split_bin: [0.0, 7.0, 10.0, 13.0, .inf]
+  test_size: 0.2
+  random_state: 42
