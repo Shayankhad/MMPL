@@ -4,12 +4,16 @@
 ├─ data
 │  ├─ external
 │  ├─ processed
+│  │  ├─ df.parquet
+│  │  ├─ x_test.parquet
+│  │  ├─ x_trian.parquet
+│  │  ├─ y_test.parquet
+│  │  └─ y_trian.parquet
 │  └─ raw
 │     ├─ part4_dataset.csv
 │     └─ part4_test.csv
 ├─ models
 ├─ notebooks
-│  ├─ Proj copy.ipynb
 │  └─ Proj.ipynb
 ├─ scripts
 │  ├─ structure.py
@@ -32,4 +36,6 @@
 │  │  └─ helpers.py
 │  └─ __init__.py
 ├─ tests
+│  └─ 1.py
+├─ .gitignore
 └─ main.py

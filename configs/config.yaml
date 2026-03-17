@@ -5,8 +5,8 @@ paths:
 
 parquet_names:
   df: "df.parquet"
-  x_train: "x_trian.parquet"
-  y_train: "y_trian.parquet"
+  x_train: "x_train.parquet"
+  y_train: "y_train.parquet"
   x_test: "x_test.parquet"
   y_test: "y_test.parquet"
 
@@ -17,3 +17,7 @@ data:
   stratified_split_bin: [0.0, 7.0, 10.0, 13.0, .inf]
   test_size: 0.2
   random_state: 42
+
+dtypes:
+  unit8_max : 255
+  unit16_max : 65535
