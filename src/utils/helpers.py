@@ -19,7 +19,7 @@ def save_parquet(df: pd.DataFrame, filename: str) -> None:
     parquet_path = (
         get_project_root() 
         / config["paths"]["processed_dir"] 
-        / config["parquet_names"][filename]
+        / (filename + '.parquet')
     )
     df.to_parquet(parquet_path, engine="pyarrow", compression="snappy")
 
@@ -28,7 +28,7 @@ def read_parquet(filename: str) -> pd.DataFrame:
     config = load_config()
     parquet_path = (get_project_root() 
         / config["paths"]["processed_dir"] 
-        / config["parquet_names"][filename]
+        / (filename + '.parquet')
     )
     return pd.read_parquet(parquet_path, engine="pyarrow")
 
@@ -38,7 +38,7 @@ def save_joblib(obj: Any, filename: str) -> None:
     joblib_path = (
         get_project_root()
         / config["paths"]["models_dir"]
-        / config["joblib_names"][filename]
+        / (filename + '.joblib')
     )
     joblib.dump(obj, joblib_path)
 
@@ -48,6 +48,6 @@ def load_joblib(filename: str) -> Any:
     joblib_path = (
         get_project_root()
         / config["paths"]["models_dir"]
-        / config["joblib_names"][filename]
+        / (filename + '.joblib')
     )
     return joblib.load(joblib_path)

@@ -4,16 +4,6 @@ paths:
   processed_dir: data/processed
   models_dir: models/
 
-parquet_names:
-  df: "df.parquet"
-  x_train: "x_train.parquet"
-  y_train: "y_train.parquet"
-  x_test: "x_test.parquet"
-  y_test: "y_test.parquet"
-
-joblib_names:
-  mydp: "mydp.joblib"
-
 
 data:
   strat_column: 'avg_quiz_score'

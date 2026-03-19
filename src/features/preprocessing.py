@@ -3,7 +3,6 @@ from sklearn.preprocessing import OrdinalEncoder
 from sklearn.preprocessing import OneHotEncoder
 import pandas as pd
 import numpy as np
-from pandas import DataFrame
 from pandas import Series
 from sklearn.base import BaseEstimator, TransformerMixin
 from src.utils import load_config, save_parquet, read_parquet
@@ -40,34 +39,27 @@ from src.utils import save_joblib
 #     'mentality_type', 'exam_time', 'crisis_type'
 # ]
 
-
-
-class MyDP(BaseEstimator, TransformerMixin):
-    def __init__(self, ordinal:dict, one_hot:list, range_and_type:dict) -> None:
+class StringDP(BaseEstimator, TransformerMixin):
+    def __init__(self, ordinal:dict, one_hot:list) -> None:
         self.ordinal_categories = list(ordinal.values())
         self.ordinal_columns = list(ordinal.keys())
         self.one_hot_columns = one_hot
-        self.range_and_type = range_and_type
+        
     
-    
-    def fit(self, X:DataFrame):
+    def fit(self, X:pd.DataFrame):
         self._fit_ordinal(X)
         self._fit_one_hot(X)
-        self._fit_handle_nan(X)
         return self
         
         
-    def transform(self, X:DataFrame) -> DataFrame:
+    def transform(self, X:pd.DataFrame) -> pd.DataFrame:
         X = X.copy()
         X = self._transform_ordinal(X)
         X = self._transform_one_hot(X)
-        X = self._range_calibration(X)
-        X = self._transform_handle_nan(X)
-        X = self._reduce_memory(X)
         return X
 
 
-    def _fit_ordinal(self, X:DataFrame) -> None:    
+    def _fit_ordinal(self, X:pd.DataFrame) -> None:    
         self.ordinal_encoder = OrdinalEncoder(
             categories=self.ordinal_categories,
             encoded_missing_value=np.nan,
@@ -77,31 +69,48 @@ class MyDP(BaseEstimator, TransformerMixin):
         self.ordinal_encoder.fit(X[self.ordinal_columns])
     
     
-    def _fit_one_hot(self, X:DataFrame) -> None:
+    def _fit_one_hot(self, X:pd.DataFrame) -> None:
         self.one_hot_encoder = OneHotEncoder(sparse_output=False)
         self.one_hot_encoder.fit(X[self.one_hot_columns])
     
     
-    def _transform_ordinal(self, X:DataFrame) -> DataFrame:
+    def _transform_ordinal(self, X:pd.DataFrame) -> pd.DataFrame:
         encoded_values = self.ordinal_encoder.transform(X[self.ordinal_columns])
-        X[self.ordinal_columns] = DataFrame(
+        X[self.ordinal_columns] = pd.DataFrame(
             encoded_values,
             columns=self.ordinal_columns,
             index=X.index
         )
-        
         return X
     
 
-    def _transform_one_hot(self, X:DataFrame) -> DataFrame:
+    def _transform_one_hot(self, X:pd.DataFrame) -> pd.DataFrame:
         encoded_values: np.ndarray = self.one_hot_encoder.transform(X[self.one_hot_columns]) # type: ignore because OneHotEncoder(sparse_output=False)
         X.drop(self.one_hot_columns, axis=1, inplace=True) 
         one_hot_new_cols = self.one_hot_encoder.get_feature_names_out(self.one_hot_columns)
-        X[one_hot_new_cols] = DataFrame(
+        X[one_hot_new_cols] = pd.DataFrame(
             encoded_values,
             columns=one_hot_new_cols,
             index=X.index
         )
+        return X
+
+
+class NumericalDP(BaseEstimator, TransformerMixin):
+    def __init__(self, range_and_type:dict) -> None:
+        self.range_and_type = range_and_type
+    
+    
+    def fit(self, X:pd.DataFrame):
+        self._fit_handle_nan(X)
+        return self
+        
+        
+    def transform(self, X:pd.DataFrame) -> pd.DataFrame:
+        X = X.copy()
+        X = self._range_calibration(X)
+        X = self._transform_handle_nan(X)
+        X = self._reduce_memory(X)
         return X
 
 
@@ -115,34 +124,31 @@ class MyDP(BaseEstimator, TransformerMixin):
         return series 
     
     
-    def _range_calibration(self, X:DataFrame) -> DataFrame:
+    def _range_calibration(self, X:pd.DataFrame) -> pd.DataFrame:
         for col, (low, high ,_) in self.range_and_type.items():
             if col in X.columns:
                 X[col] = self._polish_range(X[col], low, high)
         return X
 
 
-    def _fit_handle_nan(self, X:DataFrame) -> None: 
+    def _fit_handle_nan(self, X:pd.DataFrame) -> None: 
         self.imputer = SimpleImputer(strategy='median')
         self.imputer.fit(X)
 
         
-    def _transform_handle_nan(self, X:DataFrame) -> DataFrame:
-        X = DataFrame(
+    def _transform_handle_nan(self, X:pd.DataFrame) -> pd.DataFrame:
+        X = pd.DataFrame(
             self.imputer.transform(X),  # type: ignore
             columns=X.columns,
             index=X.index
         )
-            
         return X
     
 
-    def _reduce_memory(self, X:DataFrame) -> DataFrame:
-        
+    def _reduce_memory(self, X:pd.DataFrame) -> pd.DataFrame:
         for col, (_, _,dtype) in self.range_and_type.items():
             if col in X.columns:
                 X[col] = X[col].astype(dtype)
-                
         return X
 
 def preprocessing():
@@ -151,8 +157,13 @@ def preprocessing():
     ordinal = config['features']['ordinal_encoding_columns_and_categories']
     one_hot = config['features']['one_hot_encoding_columns']
     range_and_type = config['features']['range_and_type']
-    my_preprocessing = MyDP(ordinal, one_hot, range_and_type)
-    my_preprocessing.fit(x_train)
-    x_train = my_preprocessing.transform(x_train)
+    
+    string_preprocessing = StringDP(ordinal, one_hot)
+    numerical_preprocessing = NumericalDP(range_and_type)
+    string_preprocessing.fit(x_train)
+    x_train = string_preprocessing.transform(x_train)
+    numerical_preprocessing.fit(x_train)
+    x_train = numerical_preprocessing.transform(x_train)
     save_parquet(x_train , "x_train")
-    save_joblib(my_preprocessing, "mydp")
+    save_joblib(string_preprocessing, "string_preprocessing")
+    save_joblib(numerical_preprocessing, "numerical_preprocessing")
