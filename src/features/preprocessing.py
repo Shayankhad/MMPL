@@ -5,8 +5,7 @@ import pandas as pd
 import numpy as np
 from pandas import Series
 from sklearn.base import BaseEstimator, TransformerMixin
-from src.utils import load_config, save_parquet, read_parquet
-from src.utils import save_joblib
+from ..utils import load_config, save_parquet, read_parquet, save_joblib
 
 
 class CategoricalPreprocessor(BaseEstimator, TransformerMixin):

@@ -1,6 +1,6 @@
 from sklearn.model_selection import StratifiedShuffleSplit
 import pandas as pd
-from src.utils import load_config, save_parquet, read_parquet
+from ..utils import load_config, save_parquet, read_parquet
 
 def split_data(df:pd.DataFrame, strat_column:str, y_column_name:str, stratified_split_bin:list, test_size:float, random_state:int) ->tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     
