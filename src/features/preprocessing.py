@@ -8,38 +8,8 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from src.utils import load_config, save_parquet, read_parquet
 from src.utils import save_joblib
 
-# RANGES_TYPES:dict = {
-#     'days_before_started_study': (0, 255, 'uint8'),
-#     'num_slides': (0, 65535, 'uint16'),
-#     'num_assignments_done': (0, 255, 'uint8'),
-#     'avg_sleep_last_week': (0, 24, 'float32'),
-#     'coffee_cups_per_day': (0, 9, 'uint8'),
-#     'hours_studied_last_week': (0, 100, 'float32'),
-#     'avg_quiz_score': (0, 20, 'float32'),
-#     'midterm_score': (0, 20, 'float32'),
-#     'assignments_done_ratio': (0, 1, 'float32'),
-#     'class_attendance_ratio': (0, 1, 'float32'),
-#     'sleep_hours_before_exam': (0, 24, 'float32'),
-#     'stress_level': (1, 5, 'int8'),
-#     'ai_background': (0, 2, 'int8'),
-#     'mentality_type_memorization_heavy': (0, 1, 'int8'),
-#     'mentality_type_project_heavy': (0, 1, 'int8'),
-#     'mentality_type_theory_heavy': (0, 1, 'int8'),
-#     'exam_time_afternoon': (0, 1, 'int8'),
-#     'exam_time_evening': (0, 1, 'int8'),
-#     'exam_time_morning': (0, 1, 'int8'),
-#     'crisis_type_denial_mode': (0, 1, 'int8'),
-#     'crisis_type_no_issue': (0, 1, 'int8'),
-#     'crisis_type_panic_mode': (0, 1, 'int8'),
-# }
-# ORDINAL_ENCODING_CATEGORIES = {
-#     'ai_background':['none', 'basic', 'strong']
-# }
-# ONE_HOT_ENCODING_COLUMNS = [
-#     'mentality_type', 'exam_time', 'crisis_type'
-# ]
 
-class StringDP(BaseEstimator, TransformerMixin):
+class CategoricalPreprocessor(BaseEstimator, TransformerMixin):
     def __init__(self, ordinal:dict, one_hot:list) -> None:
         self.ordinal_categories = list(ordinal.values())
         self.ordinal_columns = list(ordinal.keys())
@@ -96,7 +66,7 @@ class StringDP(BaseEstimator, TransformerMixin):
         return X
 
 
-class NumericalDP(BaseEstimator, TransformerMixin):
+class NumericalPreprocessor(BaseEstimator, TransformerMixin):
     def __init__(self, range_and_type:dict) -> None:
         self.range_and_type = range_and_type
     
@@ -158,12 +128,12 @@ def preprocessing():
     one_hot = config['features']['one_hot_encoding_columns']
     range_and_type = config['features']['range_and_type']
     
-    string_preprocessing = StringDP(ordinal, one_hot)
-    numerical_preprocessing = NumericalDP(range_and_type)
-    string_preprocessing.fit(x_train)
-    x_train = string_preprocessing.transform(x_train)
-    numerical_preprocessing.fit(x_train)
-    x_train = numerical_preprocessing.transform(x_train)
+    categorical_preprocessor = CategoricalPreprocessor(ordinal, one_hot)
+    numerical_preprocessor = NumericalPreprocessor(range_and_type)
+    categorical_preprocessor.fit(x_train)
+    x_train = categorical_preprocessor.transform(x_train)
+    numerical_preprocessor.fit(x_train)
+    x_train = numerical_preprocessor.transform(x_train)
     save_parquet(x_train , "x_train")
-    save_joblib(string_preprocessing, "string_preprocessing")
-    save_joblib(numerical_preprocessing, "numerical_preprocessing")
+    save_joblib(categorical_preprocessor, "categorical_preprocessor")
+    save_joblib(numerical_preprocessor, "numerical_preprocessor")
