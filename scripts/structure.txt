@@ -1,4 +1,6 @@
 3/
+├─ .vscode
+│  └─ settings.json
 ├─ configs
 │  └─ config.yaml
 ├─ data
@@ -6,15 +8,15 @@
 │  ├─ processed
 │  │  ├─ df.parquet
 │  │  ├─ x_test.parquet
-│  │  ├─ x_trian.parquet
+│  │  ├─ x_train.parquet
 │  │  ├─ y_test.parquet
-│  │  └─ y_trian.parquet
+│  │  └─ y_train.parquet
 │  └─ raw
 │     ├─ part4_dataset.csv
 │     └─ part4_test.csv
 ├─ models
 ├─ notebooks
-│  └─ Proj.ipynb
+│  └─ old_proj.ipynb
 ├─ scripts
 │  ├─ structure.py
 │  └─ structure.txt
@@ -26,11 +28,7 @@
 │  │  ├─ build_features.py
 │  │  └─ preprocessing.py
 │  ├─ models
-│  │  ├─ evaluate.py
-│  │  ├─ predict.py
-│  │  └─ train.py
-│  ├─ piplines
-│  │  └─ sklearn_pipeline.py
+│  ├─ pipelines
 │  ├─ utils
 │  │  ├─ __init__.py
 │  │  └─ helpers.py
@@ -38,4 +36,5 @@
 ├─ tests
 │  └─ 1.py
 ├─ .gitignore
-└─ main.py
+├─ main.py
+└─ plot.ipynb
