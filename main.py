@@ -10,7 +10,9 @@ def main():
     load_data()
     make_dataset()
     preprocessing()
-    x_train = read_parquet('x_train')
+    pass
+
+
 if __name__ == "__main__":
     main()
     

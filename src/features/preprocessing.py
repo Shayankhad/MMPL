@@ -1,6 +1,7 @@
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OrdinalEncoder
 from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import StandardScaler
 import pandas as pd
 import numpy as np
 from pandas import Series
@@ -66,20 +67,27 @@ class CategoricalPreprocessor(BaseEstimator, TransformerMixin):
 
 
 class NumericalPreprocessor(BaseEstimator, TransformerMixin):
-    def __init__(self, range_and_type:dict) -> None:
+    def __init__(self, range_and_type:dict, standard_scaler_columns:list) -> None:
         self.range_and_type = range_and_type
     
     
     def fit(self, X:pd.DataFrame):
         self._fit_handle_nan(X)
+        self._fit_standard_scalar(X)
         return self
         
+    
+    def _fit_standard_scalar(self, X:pd.DataFrame) -> None:
+        self.standard_scalar = StandardScaler()
+        self.standard_scalar.fit(X)
+
         
     def transform(self, X:pd.DataFrame) -> pd.DataFrame:
         X = X.copy()
         X = self._range_calibration(X)
         X = self._transform_handle_nan(X)
-        X = self._reduce_memory(X)
+        X = self._transform_standard_scalar(X)
+        # X = self._reduce_memory(X)
         return X
 
 
@@ -113,7 +121,16 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
         )
         return X
     
-
+    
+    def _transform_standard_scalar(self, X:pd.DataFrame) -> pd.DataFrame:
+        scalar_arr = self.standard_scalar.transform(X)
+        X = pd.DataFrame(
+            scalar_arr,
+            columns=X.columns
+        )
+        return X
+        
+        
     def _reduce_memory(self, X:pd.DataFrame) -> pd.DataFrame:
         for col, (_, _,dtype) in self.range_and_type.items():
             if col in X.columns:
@@ -126,9 +143,10 @@ def preprocessing():
     ordinal = config['features']['ordinal_encoding_columns_and_categories']
     one_hot = config['features']['one_hot_encoding_columns']
     range_and_type = config['features']['range_and_type']
-    
+    standard_scaler_columns = config['features']['standard_scaler_columns']
+
     categorical_preprocessor = CategoricalPreprocessor(ordinal, one_hot)
-    numerical_preprocessor = NumericalPreprocessor(range_and_type)
+    numerical_preprocessor = NumericalPreprocessor(range_and_type, standard_scaler_columns)
     categorical_preprocessor.fit(x_train)
     x_train = categorical_preprocessor.transform(x_train)
     numerical_preprocessor.fit(x_train)

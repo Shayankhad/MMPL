@@ -16,15 +16,15 @@ features:
   range_and_type:
     days_before_started_study:
       - 0
-      - 255
+      - 180
       - uint8
     num_slides:
       - 0
-      - 65535
+      - 10000
       - uint16
     num_assignments_done:
       - 0
-      - 255
+      - 50
       - uint8
     avg_sleep_last_week:
       - 0
@@ -110,3 +110,14 @@ features:
     - mentality_type
     - exam_time
     - crisis_type
+
+  standard_scaler_columns:
+    - days_before_started_study
+    - num_slides
+    - num_assignments_done
+    - avg_sleep_last_week
+    - coffee_cups_per_day
+    - hours_studied_last_week
+    - avg_quiz_score
+    - midterm_score
+    - sleep_hours_before_exam
