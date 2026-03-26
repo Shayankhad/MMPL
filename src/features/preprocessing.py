@@ -29,6 +29,10 @@ class CategoricalPreprocessor(BaseEstimator, TransformerMixin):
         return X
 
 
+    def fit_transform(self, X:pd.DataFrame) -> pd.DataFrame:
+        self.fit(X)
+        return self.transform(X)
+
     def _fit_ordinal(self, X:pd.DataFrame) -> None:    
         self.ordinal_encoder = OrdinalEncoder(
             categories=self.ordinal_categories,
@@ -69,7 +73,7 @@ class CategoricalPreprocessor(BaseEstimator, TransformerMixin):
 class NumericalPreprocessor(BaseEstimator, TransformerMixin):
     def __init__(self, range_and_type:dict, standard_scaler_columns:list) -> None:
         self.range_and_type = range_and_type
-    
+        self.standard_scaler_columns = standard_scaler_columns
     
     def fit(self, X:pd.DataFrame):
         self._fit_handle_nan(X)
@@ -77,11 +81,6 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
         return self
         
     
-    def _fit_standard_scalar(self, X:pd.DataFrame) -> None:
-        self.standard_scalar = StandardScaler()
-        self.standard_scalar.fit(X)
-
-        
     def transform(self, X:pd.DataFrame) -> pd.DataFrame:
         X = X.copy()
         X = self._range_calibration(X)
@@ -89,6 +88,16 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
         X = self._transform_standard_scalar(X)
         # X = self._reduce_memory(X)
         return X
+
+
+    def fit_transform(self, X:pd.DataFrame) -> pd.DataFrame:
+        self.fit(X)
+        return self.transform(X)
+
+
+    def _fit_standard_scalar(self, X:pd.DataFrame) -> None:
+        self.standard_scalar = StandardScaler()
+        self.standard_scalar.fit(X[self.standard_scaler_columns])
 
 
     def _polish_range(self, series:Series , down_range=None , up_range=None) -> Series:
@@ -123,10 +132,10 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
     
     
     def _transform_standard_scalar(self, X:pd.DataFrame) -> pd.DataFrame:
-        scalar_arr = self.standard_scalar.transform(X)
-        X = pd.DataFrame(
+        scalar_arr = self.standard_scalar.transform(X[self.standard_scaler_columns])
+        X[self.standard_scaler_columns] = pd.DataFrame(
             scalar_arr,
-            columns=X.columns
+            columns=self.standard_scaler_columns
         )
         return X
         
@@ -145,12 +154,15 @@ def preprocessing():
     range_and_type = config['features']['range_and_type']
     standard_scaler_columns = config['features']['standard_scaler_columns']
 
+
     categorical_preprocessor = CategoricalPreprocessor(ordinal, one_hot)
     numerical_preprocessor = NumericalPreprocessor(range_and_type, standard_scaler_columns)
-    categorical_preprocessor.fit(x_train)
-    x_train = categorical_preprocessor.transform(x_train)
-    numerical_preprocessor.fit(x_train)
-    x_train = numerical_preprocessor.transform(x_train)
+    
+    
+    x_train = categorical_preprocessor.fit_transform(x_train)
+    x_train = numerical_preprocessor.fit_transform(x_train)
+    
+    
     save_parquet(x_train , "x_train")
     save_joblib(categorical_preprocessor, "categorical_preprocessor")
     save_joblib(numerical_preprocessor, "numerical_preprocessor")
