@@ -1,6 +1,7 @@
-from .data.load_data import load_data
-from .data.make_dataset import make_dataset
-from .features.preprocessing import preprocessing
+from .pipelines.load_data import load_data
+from .pipelines.make_dataset import make_dataset
+from .pipelines.preprocessing import preprocessing
+
 from .utils import (
     get_project_root,
     load_config,
