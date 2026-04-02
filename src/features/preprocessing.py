@@ -134,7 +134,8 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
         scalar_arr = self.standard_scalar.transform(X[self.standard_scaler_columns])
         X[self.standard_scaler_columns] = pd.DataFrame(
             scalar_arr,
-            columns=self.standard_scaler_columns
+            columns=self.standard_scaler_columns,
+            index=X.index
         )
         return X
         
