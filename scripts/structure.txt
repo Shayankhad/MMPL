@@ -15,6 +15,8 @@
 │     ├─ part4_dataset.csv
 │     └─ part4_test.csv
 ├─ models
+│  ├─ categorical_preprocessor.joblib
+│  └─ numerical_preprocessor.joblib
 ├─ notebooks
 │  └─ old_proj.ipynb
 ├─ scripts
