@@ -55,3 +55,32 @@ typing_extensions==4.15.0
 tzdata==2025.3
 wcwidth==0.6.0
 xgboost==3.1.3
+jupyterlab~=4.0.8
+transformers~=4.35.0
+tensorflow~=2.14.0
+tensorflow-serving-api~=2.14.0 
+tensorboard~=2.14.1
+tensorboard-plugin-profile~=2.14.0
+tensorflow-datasets~=4.9.3
+tensorflow-hub~=0.15.0
+keras-tuner~=1.4.6
+swig~=4.1.1
+gymnasium[Box2D,atari,accept-rom-license]~=0.29.1
+google-cloud-aiplatform~=1.36.2
+google-cloud-storage~=2.13.0
+requests~=2.31.0
+tqdm~=4.66.1
+# runflare dont have this:
+nbdime~=3.2.1
+# runflare dont have this:
+numexpr~=2.8.7
+# runflare dont have this:
+nltk~=3.8.1
+# runflare dont have this:
+urlextract~=1.8.0
+# runflare dont have this:
+ipywidgets~=8.1.1
+# runflare dont have this:
+pydot~=1.4.2
+# runflare dont have this:
+statsmodels~=0.14.0
