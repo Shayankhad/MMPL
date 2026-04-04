@@ -3,6 +3,7 @@ from ..features.preprocessing import CategoricalPreprocessor, NumericalPreproces
 
 def preprocessing():
     x_train = read_parquet("x_train")
+    x_test = read_parquet("x_test")
     config = load_config()
     ordinal = config['features']['ordinal_encoding_columns_and_categories']
     one_hot = config['features']['one_hot_encoding_columns']
@@ -18,6 +19,11 @@ def preprocessing():
     x_train = numerical_preprocessor.fit_transform(x_train)
     
     
+    x_test = categorical_preprocessor.transform(x_test)
+    x_test = numerical_preprocessor.transform(x_test)
+    
+    
     save_parquet(x_train , "x_train")
+    save_parquet(x_test , "x_test")
     save_joblib(categorical_preprocessor, "categorical_preprocessor")
     save_joblib(numerical_preprocessor, "numerical_preprocessor")
