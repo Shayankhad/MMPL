@@ -122,12 +122,28 @@ features:
     - midterm_score
     - sleep_hours_before_exam
 
-# models:
-#   random_state: 42
-#   train_models:
-#     - linear_regression
-#     - decision_tree
-#     - random_forest
+models:
+  random_state: 42
+
+  train_models:
+    linear_regression:
+      fit_intercept: true
+      positive: false
+
+    decision_tree_regressor:
+      max_depth: null
+      min_samples_split: 2
+      min_samples_leaf: 1
+      max_features: null
+    
+    random_forest_regressor:
+      n_estimators: 100
+      max_depth: null
+      min_samples_split: 2
+      min_samples_leaf: 1
+      max_features: 1.0
+      bootstrap: True
+      
 
 #   tune:
 #     method: grid_search          

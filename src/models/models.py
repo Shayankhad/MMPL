@@ -8,35 +8,67 @@ import pandas as pd
 import numpy as np
 from typing import Any
 
-
 class ModelTrainer(BaseEstimator):
-    def __init__(self, random_state:int = 42) -> None:
-        self.random_state = random_state
+    def __init__(self) -> None:
         self.trained_models: dict[str, BaseEstimator] = {}
         self.results: dict[str, dict[str, float]] = {}
 
-    def train_linear_regression(self, x_train: pd.DataFrame, y_train: pd.DataFrame) -> None:
-        linear_regression = LinearRegression()
+
+    def train_linear_regression(
+        self, 
+        x_train: pd.DataFrame, 
+        y_train: pd.DataFrame,
+        parameters: dict[str, Any]
+    ) -> None:
+        
+        linear_regression = LinearRegression(
+            fit_intercept=parameters['fit_intercept'],
+            positive=parameters['positive'],
+        )
+        y_train = y_train.to_numpy().ravel()
         linear_regression.fit(x_train, y_train)
         self.trained_models['linear_regression'] = linear_regression
         
-    def train_decision_tree_regressor(self, x_train: pd.DataFrame, y_train: pd.DataFrame) -> None:
-        decision_tree_regressor = DecisionTreeRegressor()
+
+    def train_decision_tree_regressor(
+        self, 
+        x_train: pd.DataFrame, 
+        y_train: pd.DataFrame,
+        parameters: dict[str, Any],
+    ) -> None:
+        
+        decision_tree_regressor = DecisionTreeRegressor(
+            max_depth=parameters['max_depth'],
+            min_samples_split=parameters['min_samples_split'],
+            min_samples_leaf=parameters['min_samples_leaf'],
+            max_features=parameters['max_features'],
+        )
+        y_train = y_train.to_numpy().ravel()
         decision_tree_regressor.fit(x_train, y_train)
         self.trained_models['decision_tree_regressor'] = decision_tree_regressor
-        
-    def train_random_forest_regressor(self, x_train: pd.DataFrame, y_train: pd.DataFrame) -> None:
-        random_forest_regressor = RandomForestRegressor()
+
+
+    def train_random_forest_regressor(
+        self, 
+        x_train: pd.DataFrame, 
+        y_train: pd.DataFrame,
+        parameters: dict[str, Any]
+    ) -> None:
+        random_forest_regressor = RandomForestRegressor(
+            n_estimators=parameters['n_estimators'],
+            max_depth=parameters['max_depth'] ,
+            min_samples_split=parameters['min_samples_split'],
+            min_samples_leaf=parameters['min_samples_leaf'],
+            max_features=parameters['max_features'],
+            bootstrap=parameters['bootstrap'],
+        )
+        y_train = y_train.to_numpy().ravel()
         random_forest_regressor.fit(x_train, y_train)
         self.trained_models['random_forest_regressor'] = random_forest_regressor
-
-    def train(self, x_train: pd.DataFrame, y_train: pd.DataFrame):
-        self.train_linear_regression(x_train, y_train)
-        self.train_decision_tree_regressor(x_train, y_train)
-        self.train_random_forest_regressor(x_train, y_train)
-        pass
+    
     
     def evaluate(self, x_test: pd.DataFrame, y_test: pd.DataFrame,) -> None:
+        y_test = y_test.to_numpy().ravel()
         for name, model in self.trained_models.items():
             y_pred = model.predict(x_test)
             self.results[name] = {

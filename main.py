@@ -4,10 +4,10 @@ from src import preprocessing
 from src import train
 
 def main():
-    load_data()
-    make_dataset()
-    preprocessing()
-    train()
+    # load_data()
+    # make_dataset()
+    # preprocessing()
+    # train()
     pass
 
 if __name__ == "__main__":
