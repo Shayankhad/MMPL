@@ -2,6 +2,7 @@ from .pipelines.load_data import load_data
 from .pipelines.make_dataset import make_dataset
 from .pipelines.preprocessing import preprocessing
 from .pipelines.train import train
+from .pipelines.test import test
 
 from .utils import (
     get_project_root,
@@ -16,6 +17,7 @@ __all__ = [
     "make_dataset",
     "preprocessing",
     "train",
+    "test",
     "get_project_root",
     "load_config",
     "save_parquet",

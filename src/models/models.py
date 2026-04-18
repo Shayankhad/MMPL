@@ -66,14 +66,23 @@ class ModelTrainer(BaseEstimator):
         random_forest_regressor.fit(x_train, y_train)
         self.trained_models['random_forest_regressor'] = random_forest_regressor
     
-    
-    def evaluate(self, x_test: pd.DataFrame, y_test: pd.DataFrame,) -> None:
+    def _evaluate_model(self, x_test: pd.DataFrame, y_test: pd.DataFrame, model:BaseEstimator ) -> dict[str, float]:
         y_test = y_test.to_numpy().ravel()
+        y_pred = model.predict(x_test)
+        result = {
+            "root_mean_Squared_error": float(np.sqrt(mean_squared_error(y_test, y_pred))),
+            "mean_absolute_error": float(mean_absolute_error(y_test, y_pred)),
+            "r2_score": float(r2_score(y_test, y_pred)),
+        }
+        return result
+    
+    def evaluate_over_all(self, x_test: pd.DataFrame, y_test: pd.DataFrame) -> None:
         for name, model in self.trained_models.items():
-            y_pred = model.predict(x_test)
-            self.results[name] = {
-                "root_mean_Squared_error": float(np.sqrt(mean_squared_error(y_test, y_pred))),
-                "mean_absolute_error": float(mean_absolute_error(y_test, y_pred)),
-                "r2_score": float(r2_score(y_test, y_pred)),
-            }
+            self.results[name] = self._evaluate_model(x_test, y_test, model)
+            
+    def _print_model_evaluation(self, x_test: pd.DataFrame, y_test: pd.DataFrame, model:BaseEstimator ) -> None:
+        result_dict = self._evaluate_model(x_test, y_test, model)
+        for method, value in result_dict.items():
+            print(f"{method}:")
+            print(f"    {value}")
 
