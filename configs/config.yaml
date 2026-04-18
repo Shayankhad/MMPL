@@ -121,3 +121,32 @@ features:
     - avg_quiz_score
     - midterm_score
     - sleep_hours_before_exam
+
+# models:
+#   random_state: 42
+#   train_models:
+#     - linear_regression
+#     - decision_tree
+#     - random_forest
+
+#   tune:
+#     method: grid_search          
+#     model_name: random_forest
+#     cv: 5
+#     scoring: neg_root_mean_squared_error
+#     n_iter: 50                  
+
+#   param_grids:
+#     linear_regression:
+#       fit_intercept: [true, false]
+
+#     decision_tree:
+#       max_depth: [3, 5, 10, 20, null]
+#       min_samples_split: [2, 5, 10]
+#       min_samples_leaf: [1, 2, 4]
+
+#     random_forest:
+#       n_estimators: [50, 100, 200]
+#       max_depth: [5, 10, 20, null]
+#       min_samples_split: [2, 5, 10]
+#       min_samples_leaf: [1, 2, 4]
