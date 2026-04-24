@@ -9,11 +9,13 @@ from sklearn.base import BaseEstimator, TransformerMixin
 
 
 class CategoricalPreprocessor(BaseEstimator, TransformerMixin):
-    def __init__(self, ordinal:dict, one_hot:list) -> None:
-        self.ordinal_categories = list(ordinal.values())
-        self.ordinal_columns = list(ordinal.keys())
+    def __init__(self, ordinal:list[list], one_hot:list) -> None:
+        self.ordinal_categories = [ordinal_row[1:] for ordinal_row in ordinal]
+        self.ordinal_columns = [ordinal_row[0] for ordinal_row in ordinal]
         self.one_hot_columns = one_hot
-        
+        print(self.ordinal_columns)
+        print('-------')
+        print(self.ordinal_categories)
     
     def fit(self, X:pd.DataFrame):
         self._fit_ordinal(X)

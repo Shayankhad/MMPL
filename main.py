@@ -10,7 +10,7 @@ def main():
     load_data()
     make_dataset()
     preprocessing()
-    train()
+    # train()
     # test()
     end = time.perf_counter()
     print(f"Took {end - start:.6f} seconds")

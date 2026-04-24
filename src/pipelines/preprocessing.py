@@ -17,8 +17,8 @@ def preprocessing():
     
     x_train = categorical_preprocessor.fit_transform(x_train)
     x_train = numerical_preprocessor.fit_transform(x_train)
-    
-    
+
+
     x_test = categorical_preprocessor.transform(x_test)
     x_test = numerical_preprocessor.transform(x_test)
     

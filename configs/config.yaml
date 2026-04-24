@@ -104,8 +104,8 @@ features:
       - int8
 
   ordinal_encoding_columns_and_categories:
-    ai_background: [none, basic, strong]
-
+    - [ai_background, none, basic, strong]
+    
   one_hot_encoding_columns:
     - mentality_type
     - exam_time
@@ -127,9 +127,9 @@ models:
 
   train_models:
     use_witch_models:
-      linear_regression: true
+      linear_regression: false
       decision_tree_regressor: false
-      random_forest_regressor: false
+      random_forest_regressor: true
     
     linear_regression:
       fit_intercept: true
