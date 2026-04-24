@@ -1,6 +1,4 @@
-3/
-├─ .vscode
-│  └─ settings.json
+1/
 ├─ configs
 │  └─ config.yaml
 ├─ data
@@ -16,7 +14,10 @@
 │     └─ part4_test.csv
 ├─ models
 │  ├─ categorical_preprocessor.joblib
-│  └─ numerical_preprocessor.joblib
+│  ├─ decision_tree_regressor.joblib
+│  ├─ linear_regression.joblib
+│  ├─ numerical_preprocessor.joblib
+│  └─ random_forest_regressor.joblib
 ├─ notebooks
 │  └─ old_proj.ipynb
 ├─ scripts
@@ -27,16 +28,23 @@
 │  │  ├─ load_data.py
 │  │  └─ make_dataset.py
 │  ├─ features
-│  │  ├─ build_features.py
 │  │  └─ preprocessing.py
 │  ├─ models
+│  │  └─ models.py
 │  ├─ pipelines
+│  │  ├─ load_data.py
+│  │  ├─ make_dataset.py
+│  │  ├─ preprocessing.py
+│  │  ├─ test.py
+│  │  └─ train.py
 │  ├─ utils
 │  │  ├─ __init__.py
 │  │  └─ helpers.py
 │  └─ __init__.py
 ├─ tests
-│  └─ 1.py
+│  ├─ 1.py
+│  └─ 2.py
 ├─ .gitignore
+├─ README.md
 ├─ main.py
 └─ plot.ipynb
