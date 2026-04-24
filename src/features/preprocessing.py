@@ -13,9 +13,6 @@ class CategoricalPreprocessor(BaseEstimator, TransformerMixin):
         self.ordinal_categories = [ordinal_row[1:] for ordinal_row in ordinal]
         self.ordinal_columns = [ordinal_row[0] for ordinal_row in ordinal]
         self.one_hot_columns = one_hot
-        print(self.ordinal_columns)
-        print('-------')
-        print(self.ordinal_categories)
     
     def fit(self, X:pd.DataFrame):
         self._fit_ordinal(X)
@@ -72,7 +69,7 @@ class CategoricalPreprocessor(BaseEstimator, TransformerMixin):
 
 
 class NumericalPreprocessor(BaseEstimator, TransformerMixin):
-    def __init__(self, range_and_type:dict, standard_scaler_columns:list) -> None:
+    def __init__(self, range_and_type:list[list], standard_scaler_columns:list) -> None:
         self.range_and_type = range_and_type
         self.standard_scaler_columns = standard_scaler_columns
     
@@ -112,9 +109,14 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
     
     
     def _range_calibration(self, X:pd.DataFrame) -> pd.DataFrame:
-        for col, (low, high ,_) in self.range_and_type.items():
+        
+        for row in self.range_and_type:
+            col = row[0]
+            low = row[1]
+            high = row[2]
             if col in X.columns:
                 X[col] = self._polish_range(X[col], low, high)
+
         return X
 
 
@@ -143,8 +145,11 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
         
         
     def _reduce_memory(self, X:pd.DataFrame) -> pd.DataFrame:
-        for col, (_, _,dtype) in self.range_and_type.items():
+        for row in self.range_and_type:
+            col = row[0]
+            dtype = row[3]
             if col in X.columns:
                 X[col] = X[col].astype(dtype)
+            
         return X
 
