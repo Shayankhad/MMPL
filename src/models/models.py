@@ -13,7 +13,7 @@ class RegressorModels(BaseEstimator):
     def __init__(self) -> None:
         pass
     
-    def train_model(
+    def model_training(
         self,
         model_name:str,
         x_train: pd.DataFrame, 
@@ -28,6 +28,7 @@ class RegressorModels(BaseEstimator):
             return self.train_random_forest_regressor(x_train, y_train, parameters)
 
 
+    
     def train_linear_regression(
         self, 
         x_train: pd.DataFrame, 
@@ -80,6 +81,92 @@ class RegressorModels(BaseEstimator):
         random_forest_regressor.fit(x_train, y_train)
         return random_forest_regressor
     
+    def gridsearch_train_linear_regression(
+        self,
+        x_train: pd.DataFrame,
+        y_train: pd.DataFrame,
+        param_grid: dict[str, Any],
+        scoring:str,
+        cv: int,
+        n_jobs: int
+    ) -> tuple[LinearRegression, dict]:
+
+        model = LinearRegression()
+
+        grid = GridSearchCV(
+            estimator=model,
+            param_grid=param_grid,
+            cv=cv,
+            scoring=scoring,
+            n_jobs=n_jobs
+        )
+        grid.fit(x_train, np.asarray(y_train).ravel())
+
+        return grid.best_estimator_, grid.best_params_
+
+    # def tune_decision_tree_regressor(
+    #     self,
+    #     x_train: pd.DataFrame,
+    #     y_train: pd.DataFrame,
+    #     cv: int = 5
+    # ) -> tuple[DecisionTreeRegressor, dict]:
+
+    #     y_train = np.asarray(y_train).ravel()
+
+    #     model = DecisionTreeRegressor()
+
+    #     param_grid = {
+    #         "max_depth": [None, 5, 10, 20],
+    #         "min_samples_split": [2, 5, 10],
+    #         "min_samples_leaf": [1, 2, 4],
+    #         "max_features": [None, "sqrt", "log2"]
+    #     }
+
+    #     grid = GridSearchCV(
+    #         estimator=model,
+    #         param_grid=param_grid,
+    #         cv=cv,
+    #         scoring="neg_root_mean_squared_error",
+    #         n_jobs=-1
+    #     )
+
+    #     grid.fit(x_train, y_train)
+
+    #     return grid.best_estimator_, grid.best_params_
+
+    # def tune_random_forest_regressor(
+    #     self,
+    #     x_train: pd.DataFrame,
+    #     y_train: pd.DataFrame,
+    #     cv: int = 5
+    # ) -> tuple[RandomForestRegressor, dict]:
+
+    #     y_train = np.asarray(y_train).ravel()
+
+    #     model = RandomForestRegressor()
+
+    #     param_grid = {
+    #         "n_estimators": [100, 200, 300],
+    #         "max_depth": [None, 10, 20],
+    #         "min_samples_split": [2, 5],
+    #         "min_samples_leaf": [1, 2],
+    #         "max_features": ["sqrt", "log2"],
+    #         "bootstrap": [True, False]
+    #     }
+
+    #     grid = GridSearchCV(
+    #         estimator=model,
+    #         param_grid=param_grid,
+    #         cv=cv,
+    #         scoring="neg_root_mean_squared_error",
+    #         n_jobs=-1
+    #     )
+
+    #     grid.fit(x_train, y_train)
+
+    #     return grid.best_estimator_, grid.best_params_
+
+
     def _cross_val(self, model:BaseEstimator, X:pd.DataFrame, y:pd.DataFrame, cv:int, scoring:list[str]):
         scores = cross_validate(
             model, 

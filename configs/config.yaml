@@ -63,12 +63,12 @@ models:
     - linear_regression
     - decision_tree_regressor
     - random_forest_regressor
-    
+
   train_models:
-    use_witch_models:
-      linear_regression: true
-      decision_tree_regressor: false
-      random_forest_regressor: false
+    use_witch_models_and_auto_tunning:
+      linear_regression: [true, true]
+      decision_tree_regressor: [true, false]
+      random_forest_regressor: [true, false]
     
     linear_regression:
       fit_intercept: true

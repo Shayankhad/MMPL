@@ -6,13 +6,19 @@ from sklearn.linear_model import LinearRegression
 def test():
     x_test = read_parquet("x_test")
     y_test = read_parquet("y_test")
-    a = LinearRegression()
     b = RegressorModels()
-    scoring = [
-        'r2',
-        'neg_root_mean_squared_error',
-        'neg_mean_absolute_error'
-    ]
-    res = b._cross_val(a, x_test, y_test, 5, scoring=scoring )
+    param_grid = {
+        "fit_intercept": [True],
+        "positive": [False]
+    }
+    res = b.gridsearch_train_linear_regression(
+        x_test,
+        y_test,
+        param_grid,
+        scoring="neg_mean_squared_error",
+        n_jobs=-1,
+        cv=5
+    )
+
     print(res)
     
