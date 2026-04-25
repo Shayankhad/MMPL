@@ -1,4 +1,4 @@
-from ..models.models import ModelTrainer
+from ..models.models import RegressorModels
 from ..utils import load_config, read_parquet, save_joblib
 
 
@@ -9,7 +9,7 @@ def train():
     x_test = read_parquet("x_test")
     y_test = read_parquet("y_test")
     
-    model_trainer = ModelTrainer()
+    model_trainer = RegressorModels()
     
     use_witch_models = config['models']['train_models']['use_witch_models']
     if use_witch_models['linear_regression']:

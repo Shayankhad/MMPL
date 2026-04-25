@@ -4,11 +4,12 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 from sklearn.base import BaseEstimator
+from sklearn.model_selection import cross_validate
 import pandas as pd
 import numpy as np
 from typing import Any
 
-class ModelTrainer(BaseEstimator):
+class RegressorModels(BaseEstimator):
     def __init__(self) -> None:
         self.trained_models: dict[str, BaseEstimator] = {}
         self.results: dict[str, dict[str, float]] = {}
@@ -66,6 +67,15 @@ class ModelTrainer(BaseEstimator):
         random_forest_regressor.fit(x_train, y_train)
         self.trained_models['random_forest_regressor'] = random_forest_regressor
     
+    def _cross_val(model, X, y, cv, scoring):
+        scores = cross_validate(
+            model, 
+            X, y.values.ravel(), 
+            cv=cv, 
+            scoring=scoring
+        )
+        return np.mean(scores)
+
     def _evaluate_model(self, x_test: pd.DataFrame, y_test: pd.DataFrame, model:BaseEstimator ) -> dict[str, float]:
         y_test = y_test.to_numpy().ravel()
         y_pred = model.predict(x_test)
@@ -76,13 +86,9 @@ class ModelTrainer(BaseEstimator):
         }
         return result
     
-    def evaluate_over_all(self, x_test: pd.DataFrame, y_test: pd.DataFrame) -> None:
-        for name, model in self.trained_models.items():
-            self.results[name] = self._evaluate_model(x_test, y_test, model)
             
-    def _print_model_evaluation(self, x_test: pd.DataFrame, y_test: pd.DataFrame, model:BaseEstimator ) -> None:
+    def _print_model_evaluation(self, model:BaseEstimator, x_test: pd.DataFrame, y_test: pd.DataFrame) -> None:
         result_dict = self._evaluate_model(x_test, y_test, model)
         for method, value in result_dict.items():
             print(f"{method}:")
             print(f"    {value}")
-

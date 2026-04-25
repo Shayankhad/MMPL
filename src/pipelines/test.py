@@ -1,11 +1,13 @@
-from ..models.models import ModelTrainer
+from ..models.models import RegressorModels
 from ..utils import load_config, read_parquet, save_joblib, load_joblib
 
 
 def test():
-    # x_train = read_parquet("x_train")
-    # y_train = read_parquet("y_train")
+    x_test = read_parquet("x_test")
+    y_test = read_parquet("y_test")
+    a = load_joblib("linear_regression")
+    b = RegressorModels()
     
-    # print(x_train.head())
+    b._print_model_evaluation(a , x_test, y_test)
     pass
     

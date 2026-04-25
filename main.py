@@ -6,14 +6,14 @@ from src import train
 from src import test
 
 def main():  
-    start = time.perf_counter()  
-    load_data()
-    make_dataset()
-    preprocessing()
+    # load_data()
+    # make_dataset()
+    # preprocessing()
     # train()
-    # test()
-    end = time.perf_counter()
-    print(f"Took {end - start:.6f} seconds")
+    test()
 
 if __name__ == "__main__":
+    start = time.perf_counter() 
     main()
+    end = time.perf_counter()
+    print(f"Took {end - start:.6f} seconds")

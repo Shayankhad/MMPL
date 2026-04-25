@@ -61,9 +61,9 @@ models:
 
   train_models:
     use_witch_models:
-      linear_regression: false
+      linear_regression: true
       decision_tree_regressor: false
-      random_forest_regressor: true
+      random_forest_regressor: false
     
     linear_regression:
       fit_intercept: true
