@@ -11,24 +11,22 @@ from typing import Any
 
 class RegressorModels(BaseEstimator):
     def __init__(self) -> None:
-        self.trained_models: dict[str, BaseEstimator] = {}
-        self.results: dict[str, dict[str, float]] = {}
-
+        pass
 
     def train_linear_regression(
         self, 
         x_train: pd.DataFrame, 
         y_train: pd.DataFrame,
         parameters: dict[str, Any]
-    ) -> None:
+    ) -> LinearRegression:
         
         linear_regression = LinearRegression(
             fit_intercept=parameters['fit_intercept'],
             positive=parameters['positive'],
         )
-        y_train = y_train.to_numpy().ravel()
+        y_train = np.asarray(y_train).ravel()
         linear_regression.fit(x_train, y_train)
-        self.trained_models['linear_regression'] = linear_regression
+        return linear_regression
         
 
     def train_decision_tree_regressor(
@@ -36,7 +34,7 @@ class RegressorModels(BaseEstimator):
         x_train: pd.DataFrame, 
         y_train: pd.DataFrame,
         parameters: dict[str, Any],
-    ) -> None:
+    ) -> DecisionTreeRegressor:
         
         decision_tree_regressor = DecisionTreeRegressor(
             max_depth=parameters['max_depth'],
@@ -44,9 +42,9 @@ class RegressorModels(BaseEstimator):
             min_samples_leaf=parameters['min_samples_leaf'],
             max_features=parameters['max_features'],
         )
-        y_train = y_train.to_numpy().ravel()
+        y_train = np.asarray(y_train).ravel()
         decision_tree_regressor.fit(x_train, y_train)
-        self.trained_models['decision_tree_regressor'] = decision_tree_regressor
+        return decision_tree_regressor
 
 
     def train_random_forest_regressor(
@@ -54,7 +52,7 @@ class RegressorModels(BaseEstimator):
         x_train: pd.DataFrame, 
         y_train: pd.DataFrame,
         parameters: dict[str, Any]
-    ) -> None:
+    ) -> RandomForestRegressor:
         random_forest_regressor = RandomForestRegressor(
             n_estimators=parameters['n_estimators'],
             max_depth=parameters['max_depth'] ,
@@ -63,21 +61,22 @@ class RegressorModels(BaseEstimator):
             max_features=parameters['max_features'],
             bootstrap=parameters['bootstrap'],
         )
-        y_train = y_train.to_numpy().ravel()
+        y_train = np.asarray(y_train).ravel()
         random_forest_regressor.fit(x_train, y_train)
-        self.trained_models['random_forest_regressor'] = random_forest_regressor
+        return random_forest_regressor
     
-    def _cross_val(model, X, y, cv, scoring):
+    def _cross_val(self, model:BaseEstimator, X:pd.DataFrame, y:pd.DataFrame, cv:int, scoring:list[str]):
         scores = cross_validate(
             model, 
             X, y.values.ravel(), 
             cv=cv, 
             scoring=scoring
         )
-        return np.mean(scores)
+        mean_scores = {key: float(np.mean(val)) for key, val in scores.items()}
+        return mean_scores
 
     def _evaluate_model(self, x_test: pd.DataFrame, y_test: pd.DataFrame, model:BaseEstimator ) -> dict[str, float]:
-        y_test = y_test.to_numpy().ravel()
+        y_test = np.asarray(y_test).ravel()
         y_pred = model.predict(x_test)
         result = {
             "root_mean_Squared_error": float(np.sqrt(mean_squared_error(y_test, y_pred))),
