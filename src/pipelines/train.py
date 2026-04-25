@@ -15,7 +15,8 @@ def train():
     for model_name in available_models:
         if use_witch_models[model_name]:
             linear_regression_params = config['models']['train_models'][model_name]
-            model = model_trainer.train_linear_regression(
+            model = model_trainer.train_model(
+                model_name,
                 x_train=x_train, 
                 y_train=y_train, 
                 parameters=linear_regression_params,

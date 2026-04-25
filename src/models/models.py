@@ -12,6 +12,21 @@ from typing import Any
 class RegressorModels(BaseEstimator):
     def __init__(self) -> None:
         pass
+    
+    def train_model(
+        self,
+        model_name:str,
+        x_train: pd.DataFrame, 
+        y_train: pd.DataFrame,
+        parameters: dict[str, Any]
+    ) -> BaseEstimator:
+        if model_name == 'linear_regression':
+            return self.train_linear_regression(x_train, y_train, parameters)
+        if model_name == 'decision_tree_regressor':
+            return self.train_decision_tree_regressor(x_train, y_train, parameters)
+        if model_name == 'random_forest_regressor':
+            return self.train_random_forest_regressor(x_train, y_train, parameters)
+
 
     def train_linear_regression(
         self, 
