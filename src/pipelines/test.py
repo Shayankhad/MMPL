@@ -10,7 +10,8 @@ def test():
     x_test = read_parquet("x_test")
     y_test = read_parquet("y_test")
     
-    
+    print(x_train.isna().sum().sum())
+    print(x_test.isna().sum().sum())
     
     # linear_regression = load_joblib("linear_regression")
     # decision_tree_regressor = load_joblib("decision_tree_regressor")

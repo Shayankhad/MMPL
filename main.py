@@ -11,10 +11,10 @@ from src import (
 
 
 def main():  
-    # remove_all_parquet()
-    # remove_all_joblib()
-    # load_data()
-    # make_dataset()
+    remove_all_parquet()
+    remove_all_joblib()
+    load_data()
+    make_dataset()
     # preprocessing()
     # train()
     test()
