@@ -11,13 +11,13 @@ from src import (
 
 
 def main():  
-    remove_all_parquet()
-    remove_all_joblib()
+    # remove_all_parquet()
+    # remove_all_joblib()
     # load_data()
     # make_dataset()
     # preprocessing()
     # train()
-    # test()
+    test()
 
 if __name__ == "__main__":
     start = time.perf_counter() 

@@ -71,16 +71,21 @@ features:
 models:
   random_state: 42
 
-  available_models:
+  # in this framework I provided these models:
+  #   linear_regression
+  #   decision_tree_regressor
+  #   random_forest_regressor
+
+  use_model:
     - linear_regression
     - decision_tree_regressor
     - random_forest_regressor
 
   train_models:
-    use_witch_models_and_auto_tunning:
-      linear_regression: [true, false]
-      decision_tree_regressor: [true, false]
-      random_forest_regressor: [true, false]
+    auto_tunning:
+      linear_regression: false
+      decision_tree_regressor: false
+      random_forest_regressor: false
     
     linear_regression:
       fit_intercept: true
