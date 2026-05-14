@@ -5,6 +5,7 @@ from .helpers import (
     read_parquet,
     save_joblib,
     load_joblib,
+    remove_all_parquet_files
 )
 
 __all__ = [
@@ -13,5 +14,6 @@ __all__ = [
     "save_parquet",
     "read_parquet",
     "save_joblib",
-    "load_joblib"
+    "load_joblib",
+    "remove_all_parquet_files"
     ]

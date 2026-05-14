@@ -3,6 +3,7 @@ import yaml
 import pandas as pd
 import joblib
 from typing import Any
+import os
 
 def get_project_root() -> Path:
     return Path(__file__).resolve().parents[2]
@@ -51,3 +52,14 @@ def load_joblib(filename: str) -> Any:
         / (filename + '.joblib')
     )
     return joblib.load(joblib_path)
+
+def remove_all_parquet_files() -> None:
+    config = load_config()
+
+    parquet_path = (
+        get_project_root()
+        / config["paths"]["processed_dir"]
+    )
+
+    for file in parquet_path.glob("*.parquet"):
+        file.unlink()
