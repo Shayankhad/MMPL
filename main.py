@@ -8,9 +8,9 @@ from src import test
 def main():  
     # load_data()
     # make_dataset()
-    # preprocessing()
+    preprocessing()
     # train()
-    test()
+    # test()
 
 if __name__ == "__main__":
     start = time.perf_counter() 

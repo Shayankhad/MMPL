@@ -56,6 +56,16 @@ features:
     - midterm_score
     - sleep_hours_before_exam
 
+
+  # availble options:
+    # drop
+    # median
+    # mean
+    # most_frequent
+
+  nan_handling_strategy: most_frequent
+
+
 models:
   random_state: 42
 
@@ -66,7 +76,7 @@ models:
 
   train_models:
     use_witch_models_and_auto_tunning:
-      linear_regression: [true, true]
+      linear_regression: [true, false]
       decision_tree_regressor: [true, false]
       random_forest_regressor: [true, false]
     

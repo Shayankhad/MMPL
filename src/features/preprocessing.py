@@ -69,10 +69,11 @@ class CategoricalPreprocessor(BaseEstimator, TransformerMixin):
 
 
 class NumericalPreprocessor(BaseEstimator, TransformerMixin):
-    def __init__(self, range_and_type:list[list], standard_scaler_columns:list) -> None:
+    def __init__(self, range_and_type:list[list], standard_scaler_columns:list, nan_handling_strategy:str) -> None:
         self.range_and_type = range_and_type
         self.standard_scaler_columns = standard_scaler_columns
-    
+        self.nan_handling_strategy = nan_handling_strategy
+        
     def fit(self, X:pd.DataFrame):
         self._fit_handle_nan(X)
         self._fit_standard_scalar(X)
@@ -121,16 +122,23 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
 
 
     def _fit_handle_nan(self, X:pd.DataFrame) -> None: 
-        self.imputer = SimpleImputer(strategy='median')
-        self.imputer.fit(X)
+        if self.nan_handling_strategy == "drop":
+            self.nan_indices = X[X.isna().any(axis=1)].index
+        else:
+            self.imputer = SimpleImputer(strategy=self.nan_handling_strategy)
+            self.imputer.fit(X)
 
         
     def _transform_handle_nan(self, X:pd.DataFrame) -> pd.DataFrame:
-        X = pd.DataFrame(
-            self.imputer.transform(X),  # type: ignore
-            columns=X.columns,
-            index=X.index
-        )
+        if self.nan_handling_strategy == "drop":
+            X = X.drop(index=self.nan_indices)
+
+        else:
+            X = pd.DataFrame(
+                self.imputer.transform(X),  # type: ignore
+                columns=X.columns,
+                index=X.index
+            )
         return X
     
     

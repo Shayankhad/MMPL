@@ -9,10 +9,11 @@ def preprocessing():
     one_hot = config['features']['one_hot_encoding_columns']
     range_and_type = config['features']['range_and_type']
     standard_scaler_columns = config['features']['standard_scaler_columns']
+    nan_handling_strategy = config['features']['nan_handling_strategy']
 
 
     categorical_preprocessor = CategoricalPreprocessor(ordinal, one_hot)
-    numerical_preprocessor = NumericalPreprocessor(range_and_type, standard_scaler_columns)
+    numerical_preprocessor = NumericalPreprocessor(range_and_type, standard_scaler_columns, nan_handling_strategy)
     
     
     x_train = categorical_preprocessor.fit_transform(x_train)
@@ -23,7 +24,7 @@ def preprocessing():
     x_test = numerical_preprocessor.transform(x_test)
     
     
-    save_parquet(x_train , "x_train")
-    save_parquet(x_test , "x_test")
-    save_joblib(categorical_preprocessor, "categorical_preprocessor")
-    save_joblib(numerical_preprocessor, "numerical_preprocessor")
+    save_parquet(x_train , "x_train_most_frequent")
+    save_parquet(x_test , "x_test_most_frequent")
+    # save_joblib(categorical_preprocessor, "categorical_preprocessor")
+    # save_joblib(numerical_preprocessor, "numerical_preprocessor")
