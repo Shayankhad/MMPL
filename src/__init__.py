@@ -11,7 +11,8 @@ from .utils import (
     read_parquet,
     save_joblib,
     load_joblib,
-    remove_all_parquet_files,
+    remove_all_parquet,
+    remove_all_joblib
 )
 __all__ = [
     "load_data",
@@ -25,5 +26,6 @@ __all__ = [
     "read_parquet",
     "save_joblib",
     "load_joblib",
-    "remove_all_parquet_files"
+    "remove_all_parquet",
+    "remove_all_joblib"
 ]

@@ -53,7 +53,7 @@ def load_joblib(filename: str) -> Any:
     )
     return joblib.load(joblib_path)
 
-def remove_all_parquet_files() -> None:
+def remove_all_parquet() -> None:
     config = load_config()
 
     parquet_path = (
@@ -62,4 +62,15 @@ def remove_all_parquet_files() -> None:
     )
 
     for file in parquet_path.glob("*.parquet"):
+        file.unlink()
+
+def remove_all_joblib() -> None:
+    config = load_config()
+
+    joblib_dir = (
+        get_project_root()
+        / config["paths"]["models_dir"]
+    )
+
+    for file in joblib_dir.glob("*.joblib"):
         file.unlink()
