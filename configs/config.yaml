@@ -11,6 +11,8 @@ data:
   stratified_split_bin: [0.0, 7.0, 10.0, 13.0, .inf]
   test_size: 0.2
   random_state: 42
+  # you have to tune it with: features/nan_handling_strategy
+  remove_nan: true
 
 features:
   range_and_type:
@@ -58,12 +60,12 @@ features:
 
 
   # availble options:
-    # drop
+    # do_nothing
     # median
     # mean
     # most_frequent
-
-  nan_handling_strategy: most_frequent
+  # you have to tune it with: data/remove_nan
+  nan_handling_strategy: do_nothing
 
 
 models:

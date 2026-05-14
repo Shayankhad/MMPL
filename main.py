@@ -8,9 +8,9 @@ from src import remove_all_parquet_files
 
 def main():  
     remove_all_parquet_files()
-    # load_data()
-    # make_dataset()
-    # preprocessing()
+    load_data()
+    make_dataset()
+    preprocessing()
     # train()
     # test()
 

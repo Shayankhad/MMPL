@@ -122,18 +122,15 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
 
 
     def _fit_handle_nan(self, X:pd.DataFrame) -> None: 
-        if self.nan_handling_strategy == "drop":
-            self.nan_indices = X[X.isna().any(axis=1)].index
-        else:
-            self.imputer = SimpleImputer(strategy=self.nan_handling_strategy)
-            self.imputer.fit(X)
+        if self.nan_handling_strategy == "do_nothing":
+            return
+
+        self.imputer = SimpleImputer(strategy=self.nan_handling_strategy)
+        self.imputer.fit(X)
 
         
     def _transform_handle_nan(self, X:pd.DataFrame) -> pd.DataFrame:
-        if self.nan_handling_strategy == "drop":
-            X = X.drop(index=self.nan_indices)
-
-        else:
+        if self.nan_handling_strategy != "do_nothing":  
             X = pd.DataFrame(
                 self.imputer.transform(X),  # type: ignore
                 columns=X.columns,

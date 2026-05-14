@@ -24,7 +24,7 @@ def preprocessing():
     x_test = numerical_preprocessor.transform(x_test)
     
     
-    save_parquet(x_train , "x_train_most_frequent")
-    save_parquet(x_test , "x_test_most_frequent")
-    # save_joblib(categorical_preprocessor, "categorical_preprocessor")
-    # save_joblib(numerical_preprocessor, "numerical_preprocessor")
+    save_parquet(x_train , "x_train")
+    save_parquet(x_test , "x_test")
+    save_joblib(categorical_preprocessor, "categorical_preprocessor")
+    save_joblib(numerical_preprocessor, "numerical_preprocessor")
