@@ -167,7 +167,7 @@ class RegressorModels(BaseEstimator):
     #     return grid.best_estimator_, grid.best_params_
 
 
-    def _cross_val(self, model:BaseEstimator, X:pd.DataFrame, y:pd.DataFrame, cv:int, scoring:list[str]):
+    def _mean_cross_val(self, model:BaseEstimator, X:pd.DataFrame, y:pd.DataFrame, cv:int, scoring:list[str]):
         scores = cross_validate(
             model, 
             X, y.values.ravel(), 
@@ -177,7 +177,7 @@ class RegressorModels(BaseEstimator):
         mean_scores = {key: float(np.mean(val)) for key, val in scores.items()}
         return mean_scores
 
-    def _evaluate_model(self, x_test: pd.DataFrame, y_test: pd.DataFrame, model:BaseEstimator ) -> dict[str, float]:
+    def _evaluate_model(self, model:BaseEstimator, x_test: pd.DataFrame, y_test: pd.DataFrame) -> dict[str, float]:
         y_test = np.asarray(y_test).ravel()
         y_pred = model.predict(x_test)
         result = {
@@ -189,7 +189,7 @@ class RegressorModels(BaseEstimator):
     
             
     def _print_model_evaluation(self, model:BaseEstimator, x_test: pd.DataFrame, y_test: pd.DataFrame) -> None:
-        result_dict = self._evaluate_model(x_test, y_test, model)
+        result_dict = self._evaluate_model(model, x_test, y_test)
         for method, value in result_dict.items():
             print(f"{method}:")
             print(f"    {value}")

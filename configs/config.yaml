@@ -79,12 +79,12 @@ models:
 
   use_model:
     - linear_regression
-    - decision_tree_regressor
-    - random_forest_regressor
+    # - decision_tree_regressor
+    # - random_forest_regressor
 
   train_models:
     auto_tunning:
-      linear_regression: false
+      linear_regression: true
       decision_tree_regressor: false
       random_forest_regressor: false
     

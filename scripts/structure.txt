@@ -1,0 +1,49 @@
+1/
+├─ configs
+│  └─ config.yaml [yaml | 108 lines]
+├─ data
+│  ├─ external
+│  ├─ processed
+│  │  ├─ df.parquet
+│  │  ├─ x_test.parquet
+│  │  ├─ x_train.parquet
+│  │  ├─ y_test.parquet
+│  │  └─ y_train.parquet
+│  └─ raw
+│     ├─ part4_dataset.csv
+│     └─ part4_test.csv
+├─ models
+│  ├─ categorical_preprocessor.joblib
+│  └─ numerical_preprocessor.joblib
+├─ notebooks
+│  └─ old_proj.ipynb
+├─ scripts
+│  ├─ 1.py [py | 8 lines]
+│  └─ structure.py [py | 35 lines]
+├─ src
+│  ├─ data
+│  │  ├─ load_data.py [py | 7 lines]
+│  │  └─ make_dataset.py [py | 49 lines]
+│  ├─ features
+│  │  └─ preprocessing.py [py | 173 lines]
+│  ├─ models
+│  │  └─ models.py [py | 195 lines]
+│  ├─ pipelines
+│  │  ├─ load_data.py [py | 10 lines]
+│  │  ├─ make_dataset.py [py | 27 lines]
+│  │  ├─ preprocessing.py [py | 38 lines]
+│  │  ├─ test.py [py | 41 lines]
+│  │  └─ train.py [py | 25 lines]
+│  ├─ utils
+│  │  ├─ __init__.py [py | 21 lines]
+│  │  └─ helpers.py [py | 76 lines]
+│  └─ __init__.py [py | 31 lines]
+├─ .gitignore
+├─ README.md
+├─ main.py [py | 26 lines]
+├─ plot.ipynb
+└─ structure2.py [py | 69 lines]
+
+Total Python lines: 831
+Total YAML lines: 108
+Total lines: 939
