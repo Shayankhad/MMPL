@@ -69,40 +69,92 @@ features:
   nan_handling_strategy: drop
 
 
+# models:
+#   random_state: 42
+
+#   # in this framework I provided these models:
+#   #   linear_regression
+#   #   decision_tree_regressor
+#   #   random_forest_regressor
+
+#   use_model:
+#     - linear_regression
+#     # - decision_tree_regressor
+#     # - random_forest_regressor
+
+#   train_models:
+#     auto_tunning:
+#       linear_regression: true
+#       decision_tree_regressor: false
+#       random_forest_regressor: false
+    
+#     linear_regression:
+#       fit_intercept: true
+#       positive: false
+
+#     decision_tree_regressor:
+#       max_depth: null
+#       min_samples_split: 2
+#       min_samples_leaf: 1
+#       max_features: null
+    
+#     random_forest_regressor:
+#       n_estimators: 100
+#       max_depth: null
+#       min_samples_split: 2
+#       min_samples_leaf: 1
+#       max_features: 1.0
+#       bootstrap: True
 models:
   random_state: 42
 
-  # in this framework I provided these models:
-  #   linear_regression
-  #   decision_tree_regressor
-  #   random_forest_regressor
-
-  use_model:
-    - linear_regression
-    # - decision_tree_regressor
-    # - random_forest_regressor
-
-  train_models:
-    auto_tunning:
-      linear_regression: true
-      decision_tree_regressor: false
-      random_forest_regressor: false
-    
-    linear_regression:
+  linear_regression:
+    use: true
+    # self_tune, grid_search_cv
+    tunning_method: grid_search_cv
+    self_tune:
       fit_intercept: true
       positive: false
 
-    decision_tree_regressor:
+    grid_search_cv:
+      fit_intercept: [true, false]
+      positive: [true, false]
+
+
+  decision_tree_regressor:
+    use: true
+    # self_tune, grid_search_cv
+    tunning_method: grid_search_cv
+
+    self_tune:
       max_depth: null
       min_samples_split: 2
       min_samples_leaf: 1
       max_features: null
-    
-    random_forest_regressor:
+
+    grid_search_cv:
+      max_depth: [3, 5, 7, 10, null]
+      min_samples_split: [2, 5, 10]
+      min_samples_leaf: [1, 2, 4]
+      max_features: [null, 'sqrt', 'log2']
+
+
+  random_forest_regressor:
+    use: true
+    # self_tune, grid_search_cv
+    tunning_method: grid_search_cv
+
+    self_tune:
       n_estimators: 100
       max_depth: null
       min_samples_split: 2
       min_samples_leaf: 1
       max_features: 1.0
-      bootstrap: True
-      
+
+    grid_search_cv:
+      n_estimators: [50, 100, 200]
+      max_depth: [10, 20, null]
+      min_samples_split: [2, 5, 10]
+      min_samples_leaf: [1, 2, 4]
+      max_features: ['sqrt', 'log2']
+
