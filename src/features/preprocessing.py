@@ -163,3 +163,11 @@ class NumericalPreprocessor(BaseEstimator, TransformerMixin):
             
         return X
 
+    def sync_id(self, X:pd.DataFrame, y:pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+        X = X.copy()
+        y = y.copy()
+        common_indices = X.index.intersection(y.index)
+
+        X = X.loc[common_indices]
+        y = y.loc[common_indices]
+        return X, y
