@@ -9,7 +9,7 @@ def test():
     y_train = read_parquet("y_train")
     x_test = read_parquet("x_test")
     y_test = read_parquet("y_test")
-    
+    x_train.info()
     print(x_train.isna().sum().sum())
     print(x_test.isna().sum().sum())
     
@@ -23,4 +23,3 @@ def test():
     # rm._print_model_evaluation(decision_tree_regressor, x_test=x_test, y_test=y_test)
     # print("random_forest_regressor:\n")
     # rm._print_model_evaluation(random_forest_regressor, x_test=x_test, y_test=y_test)
-    

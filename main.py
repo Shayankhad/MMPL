@@ -15,7 +15,7 @@ def main():
     remove_all_joblib()
     load_data()
     make_dataset()
-    # preprocessing()
+    preprocessing()
     # train()
     test()
 
