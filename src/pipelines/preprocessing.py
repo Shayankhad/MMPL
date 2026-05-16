@@ -4,6 +4,8 @@ from ..features.preprocessing import CategoricalPreprocessor, NumericalPreproces
 def preprocessing():
     x_train = read_parquet("x_train")
     x_test = read_parquet("x_test")
+    y_train = read_parquet("y_train")
+    y_test = read_parquet("y_test")
     config = load_config()
     ordinal = config['features']['ordinal_encoding_columns_and_categories']
     one_hot = config['features']['one_hot_encoding_columns']
@@ -23,8 +25,14 @@ def preprocessing():
     x_test = categorical_preprocessor.transform(x_test)
     x_test = numerical_preprocessor.transform(x_test)
     
+    if nan_handling_strategy == 'drop':
+        x_train, y_train = numerical_preprocessor.sync_id(x_train, y_train)
+        x_test, y_test = numerical_preprocessor.sync_id(x_test, y_test)
+        
     
     save_parquet(x_train , "x_train")
+    save_parquet(y_train , "y_train")
     save_parquet(x_test , "x_test")
+    save_parquet(y_test , "y_test")
     save_joblib(categorical_preprocessor, "categorical_preprocessor")
     save_joblib(numerical_preprocessor, "numerical_preprocessor")
