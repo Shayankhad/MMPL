@@ -16,7 +16,7 @@ def main():
     # load_data()
     # make_dataset()
     # preprocessing()
-    train()
+    # train()
     test()
 
 if __name__ == "__main__":

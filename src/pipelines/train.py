@@ -10,16 +10,29 @@ def train():
     y_test = read_parquet("y_test")
     
     model_trainer = RegressorModels()
-    use_model = config['models']['use_model']
-    auto_tunning = config['models']['train_models']['auto_tunning']
     
-    for model_name in use_model:
-        if not auto_tunning[model_name]:
-            parameters = config['models']['train_models'][model_name]
-            model = model_trainer.model_training(
-                model_name,
-                x_train=x_train, 
-                y_train=y_train, 
-                parameters=parameters,
-            )
-            save_joblib(model, model_name)
+    model_names = ['linear_regression', 'decision_tree_regressor', 'random_forest_regressor']
+
+    for model_name in model_names:
+        parameters = dict()
+        model_dict = config['models'][model_name]
+        if model_dict['use']:
+            if model_dict['tunning_method'] == 'self_tune':
+                parameters = model_dict['self_tune']
+            elif model_dict['tunning_method'] == 'grid_search_cv':
+                parameters = model_dict['grid_search_cv']
+            else:
+                raise ValueError("not valid tunning_method category")
+        else:
+            continue
+        
+        model = model_trainer.model_training(
+            model_name=model_name,
+            x_train=x_train, 
+            y_train=y_train, 
+            parameters=parameters,
+        )
+        save_joblib(model, model_name)
+        
+    
+

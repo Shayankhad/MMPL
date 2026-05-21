@@ -111,7 +111,7 @@ models:
   linear_regression:
     use: true
     # self_tune, grid_search_cv
-    tunning_method: grid_search_cv
+    tunning_method: self_tune
     self_tune:
       fit_intercept: true
       positive: false
@@ -124,7 +124,7 @@ models:
   decision_tree_regressor:
     use: true
     # self_tune, grid_search_cv
-    tunning_method: grid_search_cv
+    tunning_method: self_tune
 
     self_tune:
       max_depth: null
@@ -142,7 +142,7 @@ models:
   random_forest_regressor:
     use: true
     # self_tune, grid_search_cv
-    tunning_method: grid_search_cv
+    tunning_method: self_tune
 
     self_tune:
       n_estimators: 100

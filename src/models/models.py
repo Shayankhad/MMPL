@@ -27,8 +27,6 @@ class RegressorModels(BaseEstimator):
         if model_name == 'random_forest_regressor':
             return self.train_random_forest_regressor(x_train, y_train, parameters)
 
-
-    
     def train_linear_regression(
         self, 
         x_train: pd.DataFrame, 
@@ -75,7 +73,6 @@ class RegressorModels(BaseEstimator):
             min_samples_split=parameters['min_samples_split'],
             min_samples_leaf=parameters['min_samples_leaf'],
             max_features=parameters['max_features'],
-            bootstrap=parameters['bootstrap'],
         )
         y_train = np.asarray(y_train).ravel()
         random_forest_regressor.fit(x_train, y_train)
